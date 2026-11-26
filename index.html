@@ -1,0 +1,223 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101010">
+  <meta name="description" content="URBAN — современная одежда в стиле streetwear. Найди свой стиль.">
+  <title>URBAN — Wear Your Identity</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="announcement">
+    FREE SHIPPING ON ORDERS OVER 30 000 ₸
+    <span>—</span> YOUR CITY. YOUR RULES.
+  </div>
+
+  <header class="header">
+    <a href="#home" class="logo">URBAN<span>.</span></a>
+
+    <nav class="nav" id="nav">
+      <a href="#home" class="nav-link">Главная</a>
+      <a href="#catalog" class="nav-link">Каталог</a>
+      <a href="#about" class="nav-link">О нас</a>
+      <a href="#contacts" class="nav-link">Контакты</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-btn" id="search-toggle" aria-label="Поиск">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+      </button>
+      <button class="icon-btn" id="favorites-toggle" aria-label="Избранное">
+        <svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>
+        <span class="counter" id="favorite-count">0</span>
+      </button>
+      <button class="icon-btn" id="cart-toggle" aria-label="Корзина">
+        <svg viewBox="0 0 24 24"><path d="M3 3h2l2.4 12.2a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 2-1.6L22 7H6"/><circle cx="10" cy="21" r="1"/><circle cx="19" cy="21" r="1"/></svg>
+        <span class="counter" id="cart-count">0</span>
+      </button>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Открыть меню">☰</button>
+    </div>
+  </header>
+
+  <div class="search-bar" id="search-bar">
+    <input id="search-input" type="search" placeholder="Найти футболку, худи, брюки..." aria-label="Поиск товаров">
+    <button id="search-close" class="icon-btn" aria-label="Закрыть поиск">✕</button>
+  </div>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-image"></div>
+      <div class="hero-content">
+        <p class="eyebrow"><span class="live-dot"></span> NEW STREETWEAR COLLECTION</p>
+        <h1>OWN YOUR<br> <span>SPACE.</span></h1>
+        <p class="hero-description">
+          Твой город. Твой характер. Твой стиль.
+          Одежда для тех, кто не следует правилам.
+        </p>
+        <div class="hero-buttons">
+          <a class="btn btn-primary" href="#catalog">Смотреть коллекцию <span>↗</span></a>
+          <a class="btn btn-outline" href="#about">О бренде</a>
+        </div>
+        <div class="hero-bottom">
+          <span>EST. 2025 — ALMATY, KZ</span>
+          <span>01 / 03</span>
+        </div>
+      </div>
+      <div class="hero-side-text">STREETWEAR / CULTURE / IDENTITY</div>
+    </section>
+
+    <section class="ticker" aria-label="Слоган бренда">
+      <div class="ticker-track">
+        <span>NO RULES</span><i>✳</i><span>JUST STYLE</span><i>✳</i>
+        <span>BE DIFFERENT</span><i>✳</i><span>NO RULES</span><i>✳</i>
+        <span>JUST STYLE</span><i>✳</i><span>BE DIFFERENT</span><i>✳</i>
+      </div>
+    </section>
+
+    <section class="catalog section" id="catalog">
+      <div class="section-heading reveal">
+        <div>
+          <p class="eyebrow">CURATED FOR YOU / 2026</p>
+          <h2>THE <span>DROP.</span></h2>
+        </div>
+        <p class="section-note">Минимум лишнего.<br>Максимум характера.</p>
+      </div>
+
+      <div class="catalog-toolbar">
+        <div class="filters" id="filters">
+          <button class="filter-btn active" data-category="all">Все товары</button>
+          <button class="filter-btn" data-category="tshirts">Футболки</button>
+          <button class="filter-btn" data-category="hoodies">Худи</button>
+          <button class="filter-btn" data-category="pants">Брюки</button>
+          <button class="filter-btn" data-category="accessories">Аксессуары</button>
+        </div>
+        <label class="sort-control">
+          <span>Сортировка</span>
+          <select id="sort-select" aria-label="Сортировка товаров">
+            <option value="default">По умолчанию</option>
+            <option value="price-asc">Сначала дешевле</option>
+            <option value="price-desc">Сначала дороже</option>
+            <option value="name">По названию</option>
+          </select>
+        </label>
+      </div>
+
+      <p class="results-info" id="results-info">Загрузка коллекции...</p>
+      <div class="product-grid" id="product-grid"></div>
+      <div class="empty-state hidden" id="empty-state">
+        <span>¯\_(ツ)_/¯</span>
+        <h3>Ничего не найдено</h3>
+        <p>Попробуй изменить запрос или категорию.</p>
+        <button class="btn btn-outline" id="reset-filters">Сбросить фильтры</button>
+      </div>
+    </section>
+
+    <section class="editorial" id="about">
+      <div class="editorial-image">
+        <img src="https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=1200&q=85" alt="Уличная мода и одежда">
+        <span class="image-label">URBAN ARCHIVE / 001</span>
+      </div>
+      <div class="editorial-content reveal">
+        <p class="eyebrow">MORE THAN CLOTHING</p>
+        <h2>NOT MADE<br>TO <span>FIT IN.</span></h2>
+        <p>
+          URBAN — это больше, чем одежда. Это свобода быть собой,
+          выражать характер и создавать собственные правила.
+          Мы вдохновляемся улицами, музыкой и людьми, которые
+          не боятся выделяться.
+        </p>
+        <a href="#catalog" class="text-link">НАЙДИ СВОЙ СТИЛЬ <span>↗</span></a>
+        <div class="editorial-stats">
+          <div><strong>01</strong><span>YOUR IDENTITY</span></div>
+          <div><strong>02</strong><span>YOUR CITY</span></div>
+          <div><strong>03</strong><span>YOUR RULES</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="newsletter section reveal">
+      <p class="eyebrow">STAY IN THE LOOP</p>
+      <h2>GET THE <span>DROP.</span></h2>
+      <p>Новые коллекции, эксклюзивные релизы и новости URBAN.</p>
+      <form id="newsletter-form" class="newsletter-form">
+        <input type="email" id="newsletter-email" placeholder="Твой email" required>
+        <button type="submit">ПОДПИСАТЬСЯ ↗</button>
+      </form>
+      <small>Подписываясь, ты соглашаешься получать новости бренда.</small>
+    </section>
+  </main>
+
+  <footer class="footer" id="contacts">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#home" class="logo">URBAN<span>.</span></a>
+        <p>YOUR CITY. YOUR RULES.</p>
+      </div>
+      <div class="footer-column">
+        <h4>НАВИГАЦИЯ</h4>
+        <a href="#home">Главная</a>
+        <a href="#catalog">Каталог</a>
+        <a href="#about">О бренде</a>
+      </div>
+      <div class="footer-column">
+        <h4>ПОМОЩЬ</h4>
+        <a href="#contacts" id="delivery-link">Доставка и возврат</a>
+        <a href="#contacts" id="size-link">Размерная сетка</a>
+        <a href="mailto:hello@urban.example">Связаться с нами</a>
+      </div>
+      <div class="footer-column">
+        <h4>СОЦСЕТИ</h4>
+        <a href="https://instagram.com/" target="_blank" rel="noreferrer">Instagram ↗</a>
+        <a href="https://tiktok.com/" target="_blank" rel="noreferrer">TikTok ↗</a>
+        <a href="https://t.me/" target="_blank" rel="noreferrer">Telegram ↗</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 URBAN. ALL RIGHTS RESERVED.</span>
+      <span>MADE FOR THE STREETS.</span>
+      <a href="#home">BACK TO TOP ↑</a>
+    </div>
+  </footer>
+
+  <div class="overlay" id="overlay"></div>
+
+  <aside class="drawer" id="cart-drawer" aria-label="Корзина" aria-hidden="true">
+    <div class="drawer-header">
+      <h2>ТВОЯ КОРЗИНА <span id="drawer-cart-count">(0)</span></h2>
+      <button class="icon-btn" data-close aria-label="Закрыть">✕</button>
+    </div>
+    <div class="drawer-body" id="cart-items"></div>
+    <div class="drawer-footer">
+      <div class="total-line"><span>Итого</span><strong id="cart-total">0 ₸</strong></div>
+      <p class="drawer-note">Стоимость доставки рассчитывается отдельно.</p>
+      <button class="btn btn-primary checkout-btn" id="checkout-btn">ОФОРМИТЬ ЗАКАЗ ↗</button>
+    </div>
+  </aside>
+
+  <aside class="drawer" id="favorites-drawer" aria-label="Избранное" aria-hidden="true">
+    <div class="drawer-header">
+      <h2>ИЗБРАННОЕ <span id="drawer-fav-count">(0)</span></h2>
+      <button class="icon-btn" data-close aria-label="Закрыть">✕</button>
+    </div>
+    <div class="drawer-body" id="favorite-items"></div>
+  </aside>
+
+  <div class="modal" id="product-modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <button class="modal-close icon-btn" data-close aria-label="Закрыть">✕</button>
+    <div id="product-modal-content"></div>
+  </div>
+
+  <div class="modal info-modal" id="info-modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <button class="modal-close icon-btn" data-close aria-label="Закрыть">✕</button>
+    <div id="info-modal-content"></div>
+  </div>
+
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+</body>
+</html>
